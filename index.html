@@ -1268,7 +1268,7 @@ function publish(obj){
       console.warn("post queued for retry", msg);
     } else {
       console.warn("publish failed", msg);
-      toast("发布失败：" + msg);
+      toast("post failed：" + msg);
     }
     throw err;
   });
@@ -1605,8 +1605,8 @@ function fetchLiveRow(c, id){
 /* 一次性迁移：把本机已有花园推到服务器（登录后控制台执行 migrateLocalGarden() ） */
 window.migrateLocalGarden = function(){
   var c = sbInit();
-  if (!c) return Promise.resolve("请先填写 SB_URL / SB_KEY");
-  if (!SB.user) return Promise.resolve("请先登录");
+  if (!c) return Promise.resolve("please fill in SB_URL / SB_KEY");
+  if (!SB.user) return Promise.resolve("login first");
   var ids = Object.keys(S.posts || {});
   var chain = Promise.resolve();
   var done = 0;
@@ -1631,7 +1631,7 @@ window.migrateLocalGarden = function(){
       }).then(function(){ done++; });
     });
   });
-  return chain.then(function(){ save(); return "已推送 " + done + " 朵花"; });
+  return chain.then(function(){ save(); return "sent " + done + " a flower"; });
 };
 
 /* 图片：base64 → Storage 桶 → 公网链接 */
@@ -1653,7 +1653,7 @@ function cloudUploadImages(list){
     }).catch(function(e){
       /* 关键：上传失败绝不再把 base64 写进数据库或 localStorage，否则别的设备必然读不出来 */
       console.warn("image upload failed", e && e.message);
-      toast("有 1 张图片上传失败，已跳过（不会存入本地缓存）");
+      toast("one image upload failed");
       return null;
     });
   })).then(function(list2){
@@ -2076,7 +2076,7 @@ function renderPage(p){
 
   if (p === "social"){
     var rows = [
-      ["xlogo", "X", "@pasha", "https://x.com/pasha"]
+      ["xlogo", "X", "@pasha", "https://x.com/twotailedpashas"]
     ];
     return pageShell("social · no. 03", "Elsewhere in the <em>world</em>.",
       "The garden is home, but seeds travel. These are the other windows.",
@@ -2214,7 +2214,7 @@ function authForm(){
     '<div style="margin-top:18px;display:flex;gap:8px"><button class="btn primary" style="flex:1;justify-content:center" data-a="submitAuth">' +
     icon(isLogin ? "key" : "plus", 14) + ' ' + (isLogin ? "Sign in" : "Register") + '</button>' +
     '<button class="btn ghost" data-a="toggleAuth">' + (isLogin ? "Register" : "Sign in") + '</button></div>' +
-    '<div class="note" style="margin-top:12px;justify-content:center">' + icon("shield", 13) + ' 注册后如果开启了邮箱验证，需要先点邮件里的链接再回来登录。</div>';
+    '<div class="note" style="margin-top:12px;justify-content:center">' + icon("shield", 13) + ' secure </div>';
 }
 function submitAuth(){
   if (authBusy) return;
@@ -2240,7 +2240,7 @@ function submitAuth(){
     if (res.error) throw res.error;
     var user = res.data.user || (res.data.session && res.data.session.user);
     if (!user || !res.data.session) {
-      toast("账号已创建：请先点邮件里的确认链接，再回来登录");
+      toast("account created：please click the vertification link we sent ，then login");
       authMode = "login"; sheetBody(authForm());
       return null;
     }
@@ -2267,7 +2267,7 @@ function submitAuth(){
       toast("Welcome, " + acc.nick);
     });
   }).catch(function(e){
-    toast((e && e.message) || "登录失败，请稍后再试");
+    toast((e && e.message) || "login failed,please try again later");
   }).then(function(){
     authBusy = false;
     var b2 = document.querySelector("[data-a='submitAuth']");
