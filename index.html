@@ -48,6 +48,33 @@ body[data-theme="ink"]{
   --accent:#8a7f74; --accent-2:#b9a98f; --accent-ink:#4b4038; --gold:#9c8558;
   --shadow:0 20px 50px rgba(40,34,28,.1);
 }
+body[data-theme="dopamine"]{
+  --bg1:#fff7fb; --bg2:#fff3ec; --bg3:#f3f0ff;
+  --ink:#2a1b2e; --ink-soft:#4c3a52; --muted:#8a7590;
+  --line:rgba(120,60,120,.14); --line-strong:rgba(120,60,120,.26);
+  --card:rgba(255,255,255,.74); --card-solid:#ffffff;
+  --accent:#ff4d8d; --accent-2:#ff9a3d; --accent-ink:#c2185b; --gold:#ffc233;
+  --shadow:0 22px 56px rgba(255,77,141,.16), 0 2px 8px rgba(120,60,120,.06);
+  --soft:0 10px 28px rgba(255,77,141,.12);
+}
+body[data-theme="lagoon"]{
+  --bg1:#f1faf9; --bg2:#eef7fb; --bg3:#f3fbf1;
+  --ink:#15282b; --ink-soft:#33494d; --muted:#6f878a;
+  --line:rgba(20,90,100,.14); --line-strong:rgba(20,90,100,.26);
+  --card:rgba(255,255,255,.78); --card-solid:#fbfefd;
+  --accent:#18a999; --accent-2:#3aa7d8; --accent-ink:#0f6b63; --gold:#e0a93f;
+  --shadow:0 22px 56px rgba(20,110,120,.13);
+  --soft:0 10px 28px rgba(20,110,120,.1);
+}
+body[data-theme="candy"]{
+  --bg1:#fff5f7; --bg2:#fdf1fb; --bg3:#fff9ec;
+  --ink:#331f27; --ink-soft:#574049; --muted:#927882;
+  --line:rgba(150,70,110,.13); --line-strong:rgba(150,70,110,.25);
+  --card:rgba(255,255,255,.76); --card-solid:#ffffff;
+  --accent:#f76fb1; --accent-2:#b98bf0; --accent-ink:#c24185; --gold:#f2c14e;
+  --shadow:0 22px 56px rgba(247,111,177,.15), 0 2px 8px rgba(150,70,110,.06);
+  --soft:0 10px 28px rgba(247,111,177,.11);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -2537,7 +2564,7 @@ function renderComments(p){
 
 /* ============ settings ============ */
 function settingsSheet(){
-  var themes = [["bloom", "Blossom"], ["midnight", "Midnight"], ["sage", "Sage"], ["ink", "Ink"]];
+  var themes = [["bloom", "Blossom"], ["midnight", "Midnight"], ["sage", "Sage"], ["ink", "Ink"], ["dopamine", "Dopamine"], ["lagoon", "Lagoon"], ["candy", "Candy"]];
   var layouts = [["field", "Field"], ["list", "List"], ["new", "Newest"], ["loved", "Most loved"], ["wild", "Wild"]];
   var fonts = [["sans", "Modern sans"], ["serif", "Book serif"], ["print", "Editorial"]];
   var palettes = [
