@@ -105,11 +105,21 @@ body::before{
 }
 body[data-theme="rainbow"]::before{
   background:
-    radial-gradient(900px 620px at 8% -6%, hsla(340,85%,62%,.30), transparent 60%),
-    radial-gradient(800px 600px at 96% 4%, hsla(268,85%,62%,.28), transparent 60%),
-    radial-gradient(820px 600px at 100% 90%, hsla(200,85%,60%,.28), transparent 62%),
-    radial-gradient(800px 620px at 2% 96%, hsla(150,75%,55%,.24), transparent 62%),
-    radial-gradient(700px 560px at 50% 50%, hsla(42,90%,60%,.18), transparent 60%),
+    radial-gradient(900px 620px at 8% -6%, hsla(340,88%,60%,.40), transparent 60%),
+    radial-gradient(800px 600px at 96% 4%, hsla(268,88%,62%,.38), transparent 60%),
+    radial-gradient(820px 600px at 100% 90%, hsla(200,88%,58%,.38), transparent 62%),
+    radial-gradient(800px 620px at 2% 96%, hsla(150,80%,52%,.34), transparent 62%),
+    radial-gradient(760px 580px at 30% 90%, hsla(28,92%,58%,.32), transparent 60%),
+    radial-gradient(700px 560px at 50% 50%, hsla(48,92%,60%,.30), transparent 60%),
+    linear-gradient(168deg, var(--bg1), var(--bg2) 56%, var(--bg3));
+}
+body[data-theme="dopamine"]::before,
+body[data-theme="candy"]::before,
+body[data-theme="lagoon"]::before{
+  background:
+    radial-gradient(1100px 760px at 12% -8%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 62%),
+    radial-gradient(900px 700px at 106% 6%, color-mix(in srgb, var(--accent-2) 42%, transparent), transparent 60%),
+    radial-gradient(800px 600px at 50% 108%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 65%),
     linear-gradient(168deg, var(--bg1), var(--bg2) 56%, var(--bg3));
 }
 body::after{
@@ -812,10 +822,10 @@ var FLOWERS = [
 ];
 /* 艳丽 / 彩虹主题的花朵色板：花随主题一起变浓变艳 */
 var THEME_FLORA = {
-  dopamine: { hues:[335,350,18,28,45,318,268], sat:80 },
-  candy:    { hues:[330,350,285,300,15,320], sat:74 },
-  lagoon:   { hues:[168,190,210,150,185,225], sat:68 },
-  rainbow: { hues:null, sat:82 }
+  dopamine: { hues:[335,350,18,28,45,318,268,300], sat:92 },
+  candy:    { hues:[330,350,285,300,15,320,268], sat:88 },
+  lagoon:   { hues:[168,190,210,150,185,225,178], sat:84 },
+  rainbow: { hues:null, sat:94 }
 };
 var VIVID_THEMES = ["dopamine","candy","lagoon","rainbow"];
 function hueFor(seed){
@@ -855,19 +865,19 @@ function flowerSVG(style, hue, o){
   var h = Math.round(hue);
   var vivid = VIVID_THEMES.indexOf(settings.theme) >= 0;
   var gid = "fg" + (++FG_SEQ);
-  var cLight = "hsla(" + h + "," + Math.min(96, sat + 26) + "%," + (vivid ? 86 : 93) + "%,1)";
-  var cMid = "hsla(" + h + "," + Math.min(94, sat + 12) + "%," + (vivid ? 70 : 82) + "%,1)";
-  var cDeep = "hsla(" + ((h + 16) % 360) + "," + sat + "%," + (vivid ? 56 : 72) + "%,1)";
-  var cCore = "hsla(" + h + ",72%," + (vivid ? 62 : 76) + "%,.9)";
+  var cLight = "hsla(" + h + "," + Math.min(97, sat + 34) + "%," + (vivid ? 74 : 93) + "%,1)";
+  var cMid = "hsla(" + h + "," + Math.min(95, sat + 20) + "%," + (vivid ? 54 : 82) + "%,1)";
+  var cDeep = "hsla(" + ((h + 16) % 360) + "," + sat + "%," + (vivid ? 42 : 72) + "%,1)";
+  var cCore = "hsla(" + h + ",78%," + (vivid ? 52 : 76) + "%,.9)";
   var fill = ghost ? "none" : "url(#" + gid + ")";
-  var edge = vivid ? "hsla(" + h + ",58%,64%,.82)" : "hsla(" + h + ",48%,78%,.62)";
+  var edge = vivid ? "hsla(" + h + ",64%,58%,.85)" : "hsla(" + h + ",48%,78%,.62)";
   var stroke = ghost ? ' stroke="' + edge + '" stroke-width="1.6" stroke-dasharray="4 5"' : "";
   function pet(a, rx, ry, d, f, op){
-    var fv = ghost ? (vivid ? "hsla(" + h + ",55%,90%,.85)" : "hsla(" + h + ",64%,97%,.9)") : (f || fill);
+    var fv = ghost ? (vivid ? "hsla(" + h + ",66%,82%,.88)" : "hsla(" + h + ",64%,97%,.9)") : (f || fill);
     return '<ellipse cx="50" cy="' + (50 - d) + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + a + ' 50 50)" fill="' + fv + '"' + (ghost ? stroke : "") + (op != null ? ' opacity="' + op + '"' : "") + '/>';
   }
   function tip(a, len, w, f, op){
-    var fv = ghost ? (vivid ? "hsla(" + h + ",55%,90%,.85)" : "hsla(" + h + ",64%,97%,.9)") : (f || fill);
+    var fv = ghost ? (vivid ? "hsla(" + h + ",66%,82%,.88)" : "hsla(" + h + ",64%,97%,.9)") : (f || fill);
     return '<path d="M50 50C' + (50 - w) + ' ' + (50 - len * .42) + ' ' + (50 - w * .78) + ' ' + (50 - len * .74) + ' 50 ' + (50 - len) +
       'C' + (50 + w * .78) + ' ' + (50 - len * .74) + ' ' + (50 + w) + ' ' + (50 - len * .42) + ' 50 50Z" transform="rotate(' + a + ' 50 50)" fill="' + fv + '"' + (ghost ? stroke : "") + (op != null ? ' opacity="' + op + '"' : "") + '/>';
   }
